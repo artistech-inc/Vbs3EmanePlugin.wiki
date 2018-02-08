@@ -19,13 +19,17 @@ CNR pushes PDU datagrams to a multicast channel which can be read, tunneled, and
 
 This is nearly identical in architecture as the CNR-Side.  The difference is instead of listening on a multicast channel for packets, each node must be communicated to using unicast.
 
+On initialization, each application calls `Rebroadcaster.INSTANCE.resetSocket(Rebroadcaster.CastingEnum.Uni, clients.length > 0 ? clients[0] : null);`
+
+This will setup a ServerSocket instance for the client to listen to other ENAME clients on.
+
 ### Listening for Data from the bridge
 
-- 
+- Packets received from the bridge server will be forwarded to the Rebroadcaster.INSTANCE object which will perform a round-robin approach of 'broadcasting' the packet to all EMANE nodes.
 
 ### Relaying Data back to the bridge
 
-- 
+- The ServerSocket in the Rebroadcaster instance will receive the data sent internally within EMANE and then forward the data back out through the bridge to the corresponding CNR client.
 
 ## The Bridge Server
 
