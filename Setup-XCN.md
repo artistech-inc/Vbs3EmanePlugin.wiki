@@ -2,7 +2,7 @@
 
 - Run the [install scripts from xcn-setup](https://github.com/artistech-inc/xcn-setup)
 - This will NOT install Java8.
-  - Install Java8 from Oracle by downloading it and installing it manually
+  - Install [Java8 JDK from Oracle](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) by downloading it and installing it manually
   - Install [sdkman](http://sdkman.io/install.html)
     - `curl -s "https://get.sdkman.io" | bash`
     - `source "$HOME/.sdkman/bin/sdkman-init.sh"`
