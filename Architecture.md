@@ -41,3 +41,24 @@ The bridge server will receive the packet on an out-facing network interface.
 - Each CNR-Side will transmit its data from CNR to the bridge server.
 - The bridge server will then transmit the data to this CNR's paired EMANE-side client
 - The bridge server also acts in reverse and will transmit data received from the EMANE-side client to the corresponding CNR-side client.  This is where the CNR-side client will re-broadcast in multicast for CNR to 'hear'.
+
+# Threads
+
+The nature of handling IO to/from many fronts with minimal delay requires the use of many different threads for monitoring and handling the flow of data.
+
+## Bridge Server
+
+- 3x for each pair (cnr + emane)
+- +1 main thread which controls them.
+
+
+## CNR Client
+
+- 1 thread to read from CNR (multicast) which will also send data to the bridge
+- 1 main thread which reads data from the bridge server
+
+## Emane Client
+
+- 1x thread for each EMANE node to write to (unicast)
+- 1 thread to listen for unicast from other nodes
+- 1 main thread to listen to incoming from bridge server
